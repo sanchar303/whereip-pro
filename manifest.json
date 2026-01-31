@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "WhereIP Pro",
+  "version": "5.0.0",
+  "description": "Professional IP Intelligence & Global Text Stream Monitor - Track network info and capture text across all websites",
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://ipapi.co/*",
+    "https://ipwho.is/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "favicon.png",
+      "32": "favicon.png",
+      "48": "favicon.png",
+      "128": "favicon.png"
+    },
+    "default_title": "WhereIP Pro - Network Intelligence"
+  },
+  "icons": {
+    "16": "favicon.png",
+    "32": "favicon.png",
+    "48": "favicon.png",
+    "128": "favicon.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["favicon.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
